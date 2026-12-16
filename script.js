@@ -18,10 +18,10 @@ const developer = {
   skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
   // ЛР №9: массив объектов-услуг (3 услуги; четвёртая добавляется в задании 15)
   services: [
-    { value: "landing", icon: "◈", title: "Лендинги", description: "..." },
-    { value: "layout", icon: "▦", title: "Адаптивная вёрстка", description: "..." },
-    { value: "interactive", icon: "⌘", title: "Интерактивность", description: "..." },
-    ]
+    { value: "landing", icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
+    { value: "layout", icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
+    { value: "interactive", icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+  ]
 };
 
 // ЛР №8: вывод данных объекта в существующие разделы index.html
@@ -212,15 +212,7 @@ function createServiceCard(service, index) {
 }
 
 // ЗАДАНИЕ 14. renderServices(services): список карточек
-document.querySelector("#services-list").addEventListener("click", (event) => {
-  const button = event.target.closest(".order-btn");
-  if (!button) return;
 
-  serviceSelect.value = button.dataset.service;
-  if (serviceError.textContent) validateService();
-  contactForm.scrollIntoView({ behavior: "smooth", block: "center" });
-  nameInput.focus({ preventScroll: true });
-});
 function renderServices(services) {
   const container = document.querySelector("#services-list");
   container.replaceChildren();                 // очистка — нет дубликатов
@@ -823,6 +815,22 @@ contactForm.addEventListener("submit", (event) => {
   updateMessageCounter();
 });
 
-// ЗАДАНИЕ 14. Связь карточек услуг с формой — СДЕЛАЙТЕ САМИ
+// ЗАДАНИЕ 14. Связь услуг с формой
+document.querySelector("#services-list").addEventListener("click", (event) => {
+  const button = event.target.closest(".order-btn");
+  if (!button) return;
 
-// 3) карточки перерисовываются, поэтому клик удобнее ловить на контейнере #services-list.
+  serviceSelect.value = button.dataset.service;
+  if (serviceError.textContent) validateService();
+  contactForm.scrollIntoView({ behavior: "smooth", block: "center" });
+  nameInput.focus({ preventScroll: true });
+});
+
+git --version
+git config --global user.name "Kimsanov Umar"
+git config --global user.email "student@example.com"
+git init
+# .gitignore: .DS_Store, Thumbs.db, node_modules/
+git status
+git add .
+  git commit -m "Initial Growing Landing project"
