@@ -255,12 +255,11 @@ console.log("Задание 01: JS подключён, страница загр
 const themeBtn = document.querySelector(".theme-toggle");
 
 function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark); // добавить или убрать класс dark
   if (isDark) {
-    document.body.classList.add("dark");
     themeBtn.textContent = "☀";
     themeBtn.setAttribute("aria-label", "Переключить на светлую тему");
   } else {
-    document.body.classList.remove("dark");
     themeBtn.textContent = "☾";
     themeBtn.setAttribute("aria-label", "Переключить на тёмную тему");
   }
@@ -765,12 +764,12 @@ sortSelect.addEventListener("change", () => {
 showMoreBtn.addEventListener("click", showMore);
 
 // ЛР14 Задание 11: Debounce 300 мс
-let searchTimer = null;
-
-function debounce(fn, delay) {
-  return function () {
-    clearTimeout(searchTimer); // отменяем прошлый запуск
-    searchTimer = setTimeout(fn, delay);
+// ...args (Rest) собирает аргументы в массив, fn(...args) (Spread) передаёт их дальше
+function debounce(fn, delay = 300) {
+  let timerId;
+  return (...args) => {
+    clearTimeout(timerId); // отменяем прошлый запуск
+    timerId = setTimeout(() => fn(...args), delay);
   };
 }
 const delayedUpdate = debounce(updateProjects, 300);
@@ -970,7 +969,7 @@ function setState(type, message) {
 }
 
 // ЛР14 Задание 12: имитация отправки на сервер через Promise
-function sendForm(success) {
+function sendForm(success = true) {
   return new Promise(function (resolve, reject) {
     setTimeout(function () {
       if (success) {
@@ -1046,13 +1045,8 @@ contactForm.addEventListener("submit", async function (event) {
   }
 
   // собираем данные до блокировки полей
-  const data = {
-    name: nameInput.value,
-    email: emailInput.value,
-    phone: phoneInput.value,
-    service: serviceSelect.value,
-    message: messageInput.value
-  };
+  const formData = new FormData(contactForm);
+  const data = Object.fromEntries(formData);
   console.log("Данные формы:", data);
 
   sending = true;

@@ -195,12 +195,11 @@ console.log("Задание 01: JS подключён, страница загр
 const themeBtn = document.querySelector(".theme-toggle");
 
 function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark); // добавить или убрать класс dark
   if (isDark) {
-    document.body.classList.add("dark");
     themeBtn.textContent = "☀";
     themeBtn.setAttribute("aria-label", "Переключить на светлую тему");
   } else {
-    document.body.classList.remove("dark");
     themeBtn.textContent = "☾";
     themeBtn.setAttribute("aria-label", "Переключить на тёмную тему");
   }
