@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР14 Задание 02 — тест LocalStorage</title>
+</head>
+<body>
+  <h1>Тест LocalStorage</h1>
+  <p>Запустите на отдельном порту: <code>python -m http.server 5501</code>, затем откройте
+    <code>http://localhost:5501/storage-test.html</code>.</p>
+  <pre id="log"></pre>
+  <script>
+    const log = document.querySelector("#log");
+    function print(...args) { log.textContent += args.join(" ") + "\n"; }
+
+    // Отдельный origin нужен, чтобы clear() не удалил настройки сайта
+    if (location.port !== "5501") {
+      print("Тест остановлен: откройте страницу на порту 5501.");
+    } else {
+      print("Значение после прошлой загрузки:", localStorage.getItem("persist"));
+      localStorage.clear();
+      localStorage.setItem("demo", "42");
+      print("getItem:", localStorage.getItem("demo"));
+      print("key(0):", localStorage.key(0));
+      print("length:", localStorage.length);
+      localStorage.removeItem("demo");
+      print("после removeItem:", localStorage.getItem("demo"));
+      localStorage.setItem("temp", "1");
+      localStorage.clear();
+      print("length после clear:", localStorage.length);
+      localStorage.setItem("persist", "сохранено"); // проверка после F5
+    }
+  </script>
+</body>
+</html>
