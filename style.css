@@ -443,25 +443,28 @@ body.dark .project-search input { background: #171c34; border-color: #323a5e; co
 .contact-form .valid { border-color: #6ee7a8 !important }
 .contact-form input[type="checkbox"].invalid { outline: 2px solid #ff8a8a }
 .field-error:not(:empty)::before { content: "⚠ " }
-#form-feedback { color: #8ff0b5; font-weight: 700; margin: 0 }
-#form-feedback:empty { display: none }
 
 /* ЛР13 Задание 14: кнопка «Заказать» в карточке услуги */
 .order-btn { margin-top: .6rem; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: .65rem; padding: .6rem 1.1rem; font-weight: 800; cursor: pointer; transition: background .2s, color .2s }
 .order-btn:hover, .order-btn:focus-visible { background: var(--accent); color: #fff }
 .service-card { padding-bottom: 3.4rem }
 
-/* ЛР14: избранное и состояния формы */
-[hidden] { display:none !important }
-.project-item { position:relative }
-.fav-btn { position:absolute; top:.6rem; right:.6rem; width:2.5rem; height:2.5rem; border-radius:50%; border:1px solid #ddd6fe; background:#fff; color:#db2777; font-size:1.3rem; cursor:pointer }
-.fav-filter { padding:.55rem 1rem; border-radius:2rem; border:1px solid #a78bfa; background:transparent; color:inherit; font:inherit; cursor:pointer }
-.fav-filter.active { background:#6d28d9; border-color:#6d28d9; color:#fff }
-.spinner { display:inline-block; width:16px; height:16px; margin-right:.5rem; vertical-align:middle; border:3px solid #c7d2fe; border-top-color:#7c3aed; border-radius:50%; animation:spin 1s linear infinite }
-@keyframes spin { to { transform:rotate(360deg) } }
-#form-status.loading { color:#6d28d9 }
-#form-status.success { color:#15803d }
-#form-status.error { color:#b91c1c }
-body.dark #form-status.loading { color:#c4b5fd }
-body.dark #form-status.success { color:#4ade80 }
-body.dark #form-status.error { color:#f87171 }
+/* ================================================================
+   ЛАБОРАТОРНАЯ РАБОТА №14. Избранное и состояния формы
+   ================================================================ */
+[hidden] { display: none !important }
+
+/* Задания 07–08 */
+.project-item { position: relative }
+.heart-btn { position: absolute; top: .7rem; right: .7rem; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: #fff; color: #e0447c; font-size: 1.3rem; line-height: 1; box-shadow: 0 .3rem .8rem #0002 }
+.favorites-toggle { border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 10rem; padding: .7rem 1.1rem; font-weight: 700; margin-bottom: 1rem }
+.favorites-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff }
+body.dark .favorites-toggle:not([aria-pressed="true"]), body.dark .heart-btn { background: #141829 }
+
+/* Задание 14: светлый фон, чтобы цвета статусов читались на тёмной секции */
+#form-status { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: .7rem; background: #fff; font-weight: 700 }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 3px solid #c7d2fe; border-top-color: #7c3aed; border-radius: 50%; animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.loading { color: #6d28d9 }
+.success { color: #15803d }
+.error { color: #b91c1c }

@@ -184,42 +184,42 @@ document.querySelector("#cardProjectStatus").textContent = projectStatus;
 // =====================================================================
 // ЛАБОРАТОРНАЯ РАБОТА №11. Переключатель темы (задания 01–05)
 // FAQ и слайдер отзывов находятся на главной странице (index.html).
-// ЛР14: тема общая с главной страницей (LocalStorage)
 // Небезопасная вставка HTML не используется: только textContent и classList.
 // =====================================================================
 
 // ЗАДАНИЕ 01. Проверка исходной страницы
 // Скрипт подключён с defer, поэтому DOM уже готов.
 console.log("Задание 01: JS подключён, страница загружена");
-// ЛР14 Задание 03: сохраняем тему в localStorage
+// на случай старого HTML: снимаем disabled с кнопки темы
+document.querySelector(".theme-toggle").removeAttribute("disabled");
+
+// ЗАДАНИЕ 02. Находим кнопку темы
 const themeBtn = document.querySelector(".theme-toggle");
+console.log("Задание 02: кнопка темы:", themeBtn); // не должно быть null
 
-function applyTheme(isDark) {
-  document.body.classList.toggle("dark", isDark); // добавить или убрать класс dark
-  if (isDark) {
-    themeBtn.textContent = "☀";
-    themeBtn.setAttribute("aria-label", "Переключить на светлую тему");
-  } else {
-    themeBtn.textContent = "☾";
-    themeBtn.setAttribute("aria-label", "Переключить на тёмную тему");
-  }
+// ЗАДАНИЕ 03–05. Реакция на click, toggle темы, иконка и aria
+// ЛР14: та же сохранённая тема, что и на главной странице
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+}
+applyTheme(localStorage.getItem("theme") === "dark");
+
+themeBtn.addEventListener("click", (event) => {
+  // 03: объект event хранит данные о событии
+  console.log("Задание 03:", event.type, event.target);
+
+  // 04: добавляем класс dark у body, если его нет, и убираем, если есть
+  document.body.classList.toggle("dark");
+
+  // 05: проверяем текущее состояние и синхронизируем кнопку
+  const isDark = document.body.classList.contains("dark");
+  themeBtn.textContent = isDark ? "☀" : "☾";
   themeBtn.setAttribute("aria-pressed", String(isDark));
-}
-
-// при загрузке страницы смотрим, что сохранено
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "dark") {
-  applyTheme(true);
-} else {
-  applyTheme(false);
-}
-
-themeBtn.addEventListener("click", function () {
-  const isDark = !document.body.classList.contains("dark");
-  applyTheme(isDark);
-  if (isDark) {
-    localStorage.setItem("theme", "dark");
-  } else {
-    localStorage.setItem("theme", "light");
-  }
+  themeBtn.setAttribute(
+    "aria-label",
+    isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+  );
+  localStorage.setItem("theme", isDark ? "dark" : "light");
 });

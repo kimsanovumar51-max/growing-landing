@@ -120,7 +120,6 @@
         <button type="button" class="category" data-category="landing">Лендинги</button>
         <button type="button" class="category" data-category="shop">Магазины</button>
         <button type="button" class="category" data-category="app">Приложения</button>
-        <button type="button" class="fav-filter" id="fav-filter" aria-pressed="false">♥ Избранное (<span id="fav-count">0</span>)</button>
       </div>
       <div class="projects-selects">
         <label class="select-field" for="tech"><span>Технология</span>
@@ -143,13 +142,15 @@
         </label>
       </div>
     </div>
+    <!-- ЛР14 Задание 08: фильтр избранного и счётчик -->
+    <button type="button" id="favorites-toggle" class="favorites-toggle" aria-pressed="false">♥ Избранное (<span id="favorites-count">0</span>)</button>
     <p class="results-count" id="count" aria-live="polite">Найдено: 0</p>
     <!-- Карточки создаёт JavaScript (createProjectCard + renderProjects) -->
     <div id="projects-list" class="projects-list"></div>
     <div id="empty-state" class="empty-state hidden">
       <div class="empty-illustration" aria-hidden="true">🗂</div>
       <h3 class="empty-title">Проекты не найдены</h3>
-      <p class="empty-text">Попробуйте изменить запрос, категорию или технологию.</p>
+      <p class="empty-text">Попробуйте изменить запрос, категорию, технологию или выключить «Избранное».</p>
     </div>
     <div class="show-more-wrap">
       <button type="button" id="show-more" class="button button-primary">Показать ещё ↓</button>
@@ -197,6 +198,8 @@
         <div><p class="section-label">06 / Отзывы</p>
           <h2>Что говорят <em>обо мне.</em></h2></div>
         <p class="section-intro">Слайдер отзывов: данные берутся из массива reviews, переключение — по кругу.</p></div>
+      <!-- ЛР14 Задание 10: при наведении автопрокрутка останавливается -->
+      <div class="reviews-slider">
       <div class="review-card" id="review-card">
         <div class="review-stars" id="review-stars" aria-label="Рейтинг: 5 из 5">★★★★★</div>
         <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!»</blockquote>
@@ -209,6 +212,7 @@
           <button type="button" id="prev-review" class="slider-prev" aria-label="Предыдущий отзыв">←</button>
           <button type="button" id="next-review" class="slider-next" aria-label="Следующий отзыв">→</button>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -267,18 +271,19 @@
         </label>
         <small class="field-error" id="agree-error" aria-live="polite"></small>
 
-        <button class="button button-primary" type="submit" id="send-btn">Отправить сообщение ↗</button>
-        <p class="form-note">Данные обрабатываются локально, без сервера.</p>
+        <!-- ЛР14 Задание 14: состояния отправки -->
         <div id="form-status" role="status" hidden>
-          <span class="spinner" aria-hidden="true" hidden></span><span id="status-text"></span>
+          <span class="spinner" hidden></span><span id="status-text"></span>
         </div>
+        <button id="send-btn" class="button button-primary" type="submit">Отправить сообщение ↗</button>
+        <p class="form-note">Данные обрабатываются локально, без сервера.</p>
       </form>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · Загрузок в этой вкладке: <span id="visits">0</span></span><a href="#top">Наверх ↑</a></div>
+  <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · Загрузок во вкладке: <b id="visits">0</b></span><a href="#top">Наверх ↑</a></div>
 </footer>
 </body>
 </html>
